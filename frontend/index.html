@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FitFuel — AI Dietary Assistant</title>
+  <meta name="description" content="Personalized AI-powered dietary recommendations. Medical-aware, multilingual, built for peak performance."/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💪</text></svg>"/>
+</head>
+<body>
+
+<!-- ══ NAVBAR ═══════════════════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="container navbar-inner">
+    <a class="logo" href="#" onclick="nav('home');return false;">
+      <div class="logo-icon">💪</div>
+      <span class="logo-text">Fit<span>Fuel</span></span>
+    </a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a onclick="nav('home')"      data-s="home"      class="active">Home</a></li>
+      <li><a onclick="nav('dashboard')" data-s="dashboard">Dashboard</a></li>
+      <li><a onclick="nav('profile')"   data-s="profile">Profile</a></li>
+      <li><a onclick="nav('chat')"      data-s="chat">AI Chat</a></li>
+      <li><a onclick="nav('mealplan')"  data-s="mealplan">Meal Plan</a></li>
+      <li><a onclick="nav('nutrition')" data-s="nutrition">Nutrition</a></li>
+    </ul>
+
+    <div class="nav-status">
+      <div class="status-dot" id="status-dot"></div>
+      <span id="status-label">Checking…</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ TOAST CONTAINER ══════════════════════════════════════════════ -->
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION: HOME
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="s-home" class="section active">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <div class="container hero-body">
+      <div class="hero-content">
+        <div class="hero-badge">⚡ AI-Powered · RAG · Multilingual · Medical-Aware</div>
+        <h1>FUEL YOUR<br/><span class="neon">BODY</span><br/>WITH DATA</h1>
+        <p class="hero-desc">Personalized dietary recommendations powered by machine learning. Medical-aware, multilingual, and built for peak performance.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="nav('profile')">🚀 Create Profile</button>
+          <button class="btn btn-outline" onclick="nav('chat')">💬 Talk to AI</button>
+        </div>
+        <div class="feature-pills">
+          <span class="fpill">✅ Diabetes-aware</span>
+          <span class="fpill">✅ Arabic · Hindi · English</span>
+          <span class="fpill">✅ 146 Foods indexed</span>
+          <span class="fpill">✅ 7-Day Meal Plans</span>
+          <span class="fpill">✅ Allergen Safe</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="orb">🥗</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature cards -->
+  <div class="home-features">
+    <div class="container">
+      <div class="section-header">
+        <div class="stag">✨ What FitFuel Does</div>
+        <h2 class="section-title">SCIENCE-BACKED <span class="neon">NUTRITION</span></h2>
+      </div>
+      <div class="grid-3">
+        <div class="feat-card" onclick="nav('chat')">
+          <div class="feat-icon">🤖</div>
+          <h3>AI Chat</h3>
+          <p>Ask anything about nutrition. Personalized answers that understand your medical conditions and auto-detect your language.</p>
+        </div>
+        <div class="feat-card" onclick="nav('mealplan')">
+          <div class="feat-icon">📅</div>
+          <h3>Meal Planner</h3>
+          <p>Generate 1–7 day meal plans tailored to your calorie targets, dietary restrictions, and cultural background.</p>
+        </div>
+        <div class="feat-card" onclick="nav('nutrition')">
+          <div class="feat-icon">🔍</div>
+          <h3>Nutrition Search</h3>
+          <p>Semantic search across 146+ foods. Full macro breakdown: calories, protein, carbs, fat, fiber, sodium.</p>
+        </div>
+        <div class="feat-card" onclick="nav('profile')">
+          <div class="feat-icon">👤</div>
+          <h3>Smart Profile</h3>
+          <p>Build your health profile. Rate foods to train the collaborative filtering recommendation engine.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🩺</div>
+          <h3>Medical-Aware</h3>
+          <p>Supports diabetes, hypertension, heart disease, obesity, kidney disease, celiac, and IBS.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🌍</div>
+          <h3>Multilingual</h3>
+          <p>English, Arabic, and Hindi. Auto-detects your language and responds in kind. US, UK, India, Egypt cuisines.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION: DASHBOARD
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="s-dashboard" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="stag">📊 Live Stats</div>
+      <h2 class="section-title">API <span class="neon">DASHBOARD</span></h2>
+      <p class="section-sub">Real-time status of the AI Dietary Assistant backend.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card" style="--accent:var(--neon)">
+        <div class="stat-icon">🥗</div>
+        <div class="stat-val" id="d-foods">—</div>
+        <div class="stat-label">Foods Indexed</div>
+        <div class="stat-sub">nutrition_db</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--orange)">
+        <div class="stat-icon">🩺</div>
+        <div class="stat-val" id="d-medical">—</div>
+        <div class="stat-label">Medical Guidelines</div>
+        <div class="stat-sub">medical_guidelines</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--blue)">
+        <div class="stat-icon">🌍</div>
+        <div class="stat-val" id="d-multi">—</div>
+        <div class="stat-label">Multicountry Foods</div>
+        <div class="stat-sub">US · GB · IN · EG</div>
+      </div>
+      <div class="stat-card" style="--accent:var(--purple)">
+        <div class="stat-icon">🚀</div>
+        <div class="stat-val" id="d-version">—</div>
+        <div class="stat-label">API Version</div>
+        <div class="stat-sub">FastAPI + Uvicorn</div>
+      </div>
+    </div>
+
+    <div class="dash-row">
+      <div class="card">
+        <div class="card-title">🧠 Models Loaded</div>
+        <div class="model-row">
+          <span class="model-label">Embedding Model</span>
+          <span class="model-val neon" id="d-embed">—</span>
+        </div>
+        <div class="progress-bar"><div class="pbar-fill" style="width:100%"></div></div>
+        <div class="model-row" style="margin-top:16px;">
+          <span class="model-label">Language Model (LLM)</span>
+          <span class="model-val" id="d-llm" style="color:var(--blue)">—</span>
+        </div>
+        <div class="progress-bar"><div class="pbar-fill" style="width:100%;background:linear-gradient(90deg,var(--blue),var(--purple))"></div></div>
+        <div class="model-row" style="margin-top:16px;">
+          <span class="model-label">Vector Database</span>
+          <span class="model-val" style="color:var(--orange)">ChromaDB ✅</span>
+        </div>
+        <div class="progress-bar"><div class="pbar-fill" style="width:100%;background:linear-gradient(90deg,var(--orange),#f59e0b)"></div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🛡️ Safety Features</div>
+        <div class="safety-list">
+          <div class="safety-item"><span>✅</span><div><strong>Input Sanitizer</strong><small>Blocks jailbreaks &amp; harmful requests</small></div></div>
+          <div class="safety-item"><span>✅</span><div><strong>Output Validator</strong><small>Prevents prescribing / cure claims</small></div></div>
+          <div class="safety-item"><span>✅</span><div><strong>Allergen Exclusion</strong><small>Personalized allergen filtering</small></div></div>
+          <div class="safety-item"><span>✅</span><div><strong>Confidence Scoring</strong><small>Every response scored 0–100%</small></div></div>
+          <div class="safety-item"><span>✅</span><div><strong>Tiered Disclaimers</strong><small>Standard / Caution / Warning levels</small></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="card-title">📡 API Endpoints</div>
+      <div class="endpoints-grid" id="endpoints-grid">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION: PROFILE
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="s-profile" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="stag">👤 Your Identity</div>
+      <h2 class="section-title">BUILD YOUR <span class="neon">PROFILE</span></h2>
+      <p class="section-sub">Your profile powers personalized recommendations, allergen filtering, and cultural food preferences.</p>
+    </div>
+
+    <div class="profile-layout">
+      <!-- Left: form -->
+      <div class="profile-left">
+        <div class="tab-strip">
+          <button class="tab-btn active" id="tab-create" onclick="switchTab('create')">Create New</button>
+          <button class="tab-btn" id="tab-load" onclick="switchTab('load')">Load Existing</button>
+        </div>
+
+        <!-- CREATE PANEL -->
+        <div id="panel-create" class="card">
+          <div class="form-grid">
+            <div class="fgroup">
+              <label for="pf-name">Full Name *</label>
+              <input id="pf-name" type="text" placeholder="e.g. Ahmed Al-Rashid"/>
+            </div>
+            <div class="fgroup">
+              <label for="pf-age">Age *</label>
+              <input id="pf-age" type="number" placeholder="e.g. 32" min="1" max="120"/>
+            </div>
+            <div class="fgroup">
+              <label for="pf-weight">Weight (kg)</label>
+              <input id="pf-weight" type="number" placeholder="e.g. 75" min="20" max="500"/>
+            </div>
+            <div class="fgroup">
+              <label for="pf-height">Height (cm)</label>
+              <input id="pf-height" type="number" placeholder="e.g. 175" min="50" max="300"/>
+            </div>
+            <div class="fgroup">
+              <label for="pf-country">Country</label>
+              <select id="pf-country">
+                <option value="US">🇺🇸 United States</option>
+                <option value="GB">🇬🇧 United Kingdom</option>
+                <option value="IN">🇮🇳 India</option>
+                <option value="EG">🇪🇬 Egypt</option>
+                <option value="other">🌍 Other</option>
+              </select>
+            </div>
+            <div class="fgroup">
+              <label for="pf-lang">Language</label>
+              <select id="pf-lang">
+                <option value="en">English</option>
+                <option value="ar">Arabic (عربي)</option>
+                <option value="hi">Hindi (हिन्दी)</option>
+              </select>
+            </div>
+            <div class="fgroup full">
+              <label>Medical Conditions</label>
+              <div class="pill-group" id="pills-medical"></div>
+            </div>
+            <div class="fgroup full">
+              <label>Dietary Preferences</label>
+              <div class="pill-group" id="pills-diet"></div>
+            </div>
+            <div class="fgroup full">
+              <label for="pf-allergies">Allergies <span style="color:var(--text-muted);font-weight:400;">(comma-separated)</span></label>
+              <input id="pf-allergies" type="text" placeholder="e.g. peanuts, shellfish, gluten"/>
+            </div>
+          </div>
+          <div style="margin-top:24px;">
+            <button class="btn btn-primary full-w" id="btn-create" onclick="createProfile()">
+              <span class="spinner"></span><span class="lbl">🚀 Create My Profile</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- LOAD PANEL -->
+        <div id="panel-load" class="card" style="display:none;">
+          <div class="fgroup" style="margin-bottom:18px;">
+            <label for="pf-uid-load">User ID</label>
+            <input id="pf-uid-load" type="text" placeholder="Paste your user_id here…"/>
+          </div>
+          <button class="btn btn-blue full-w" id="btn-load" onclick="loadProfile()">
+            <span class="spinner"></span><span class="lbl">🔍 Load Profile</span>
+          </button>
+        </div>
+
+        <!-- RATE A FOOD (shown after profile loaded) -->
+        <div id="rating-card" class="card" style="display:none;">
+          <div class="card-title">⭐ Rate a Food</div>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">Rating foods trains the recommendation engine.</p>
+          <div class="fgroup" style="margin-bottom:12px;">
+            <label for="rate-food">Food Name</label>
+            <input id="rate-food" type="text" placeholder="e.g. Ful Medames"/>
+          </div>
+          <div class="fgroup" style="margin-bottom:12px;">
+            <label for="rate-group">Food Group</label>
+            <input id="rate-group" type="text" placeholder="e.g. Legumes" value="General"/>
+          </div>
+          <div class="fgroup" style="margin-bottom:18px;">
+            <label>Rating</label>
+            <div class="star-row" id="star-row">
+              <span class="star" data-v="1" onclick="setStar(1)">★</span>
+              <span class="star" data-v="2" onclick="setStar(2)">★</span>
+              <span class="star" data-v="3" onclick="setStar(3)">★</span>
+              <span class="star" data-v="4" onclick="setStar(4)">★</span>
+              <span class="star" data-v="5" onclick="setStar(5)">★</span>
+            </div>
+            <input type="hidden" id="rate-val" value="0"/>
+          </div>
+          <button class="btn btn-orange full-w" id="btn-rate" onclick="rateFood()">
+            <span class="spinner"></span><span class="lbl">Submit Rating</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: profile card + recommendations -->
+      <div class="profile-right">
+        <div id="profile-card" class="card profile-card">
+          <div class="empty-state">
+            <div class="empty-icon">👤</div>
+            <div class="empty-title">No Profile Yet</div>
+            <div class="empty-desc">Create or load a profile to see details here</div>
+          </div>
+        </div>
+
+        <div id="reco-card" class="card" style="display:none;margin-top:20px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div class="card-title" style="margin:0;">🤝 CF Recommendations</div>
+            <button class="btn btn-sm btn-outline" id="btn-reco" onclick="getRecommendations()">
+              <span class="spinner"></span><span class="lbl">Get Recs</span>
+            </button>
+          </div>
+          <div id="reco-list"><p style="font-size:13px;color:var(--text-muted);">Rate a few foods first, then click "Get Recs" to see collaborative-filtering recommendations.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION: CHAT
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="s-chat" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="stag">💬 Ask Anything</div>
+      <h2 class="section-title">AI DIETARY <span class="neon">COACH</span></h2>
+      <p class="section-sub">Personalized dietary advice in English, Arabic, and Hindi.</p>
+    </div>
+
+    <div class="chat-layout">
+      <!-- Sidebar -->
+      <div class="chat-sidebar">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title">🆔 User ID</div>
+          <input id="chat-uid" type="text" placeholder="Paste user_id or create a profile…" style="font-size:13px;"/>
+          <div id="chat-uid-badge" style="display:none;" class="uid-badge"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-title">💡 Try These</div>
+          <div id="chat-suggestions" class="suggestions-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">⚙️ Actions</div>
+          <button class="btn btn-sm btn-outline full-w" id="btn-load-history" onclick="loadHistory()" style="margin-bottom:8px;">
+            <span class="spinner"></span><span class="lbl">📜 Load History</span>
+          </button>
+          <button class="btn btn-sm" style="background:rgba(255,107,53,.15);color:var(--orange);border:1px solid rgba(255,107,53,.25);width:100%;justify-content:center;" id="btn-clear-history" onclick="clearHistory()">
+            <span class="spinner"></span><span class="lbl">🗑️ Clear History</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat window -->
+      <div class="chat-window">
+        <div class="chat-header">
+          <div class="ai-avatar">🤖</div>
+          <div>
+            <div class="ai-name">FitFuel AI</div>
+            <div class="ai-status">● Online — RAG + FLAN-T5</div>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <div class="bubble ai">
+            <div class="bubble-body">
+              👋 Hi! I'm your AI dietary coach. Ask me anything about nutrition and I'll give personalized advice based on your health profile.<br/><br/>
+              Write in <strong>English, Arabic (العربية), or Hindi (हिन्दी)</strong> — I'll respond in the same language!
+            </div>
+            <div class="bubble-meta">🤖 FitFuel AI · Ready</div>
+          </div>
+          <div class="chat-typing" id="chat-typing">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          </div>
+        </div>
+
+        <div class="chat-footer">
+          <textarea id="chat-input" placeholder="Ask about nutrition, meal ideas, dietary restrictions…" rows="1"></textarea>
+          <button class="btn btn-primary" id="btn-send" onclick="sendChat()" style="height:44px;flex-shrink:0;">
+            <span class="spinner"></span><span class="lbl">Send ↑</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION: MEAL PLAN
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="s-mealplan" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="stag">📅 7-Day Planning</div>
+      <h2 class="section-title">YOUR <span class="neon">MEAL PLAN</span></h2>
+      <p class="section-sub">Personalized day-by-day meals based on your profile, calorie target, and medical needs.</p>
+    </div>
+
+    <div class="meal-layout">
+      <!-- Settings -->
+      <div class="meal-sidebar">
+        <div class="card">
+          <div class="card-title">⚙️ Plan Settings</div>
+          <div class="fgroup" style="margin-bottom:16px;">
+            <label for="mp-uid">User ID *</label>
+            <input id="mp-uid" type="text" placeholder="Paste user_id or create a profile…" style="font-size:13px;"/>
+          </div>
+          <div class="fgroup" style="margin-bottom:16px;">
+            <label for="mp-days">Number of Days</label>
+            <select id="mp-days">
+              <option value="1">1 Day</option>
+              <option value="2">2 Days</option>
+              <option value="3" selected>3 Days</option>
+              <option value="5">5 Days</option>
+              <option value="7">7 Days</option>
+            </select>
+          </div>
+          <div class="fgroup" style="margin-bottom:16px;">
+            <label for="mp-kcal">Daily Calorie Target</label>
+            <input id="mp-kcal" type="number" value="2000" min="800" max="5000" placeholder="e.g. 2000"/>
+          </div>
+          <div class="fgroup" style="margin-bottom:24px;">
+            <label class="checkbox-label">
+              <input type="checkbox" id="mp-snacks" checked/>
+              <span>Include Snacks</span>
+            </label>
+          </div>
+          <button class="btn btn-primary full-w" id="btn-genplan" onclick="generateMealPlan()">
+            <span class="spinner"></span><span class="lbl">🍽️ Generate Plan</span>
+          </button>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:12px;text-align:center;">Generation takes ~20–60s</p>
+        </div>
+
+        <!-- Plan summary (shown after generation) -->
+        <div id="plan-summary" class="card" style="display:none;margin-top:16px;">
+          <div class="card-title">📊 Plan Summary</div>
+          <div id="plan-summary-content"></div>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="meal-results">
+        <div class="empty-state">
+          <div class="empty-icon">📅</div>
+          <div class="empty-title">No Plan Yet</div>
+          <div class="empty-desc">Configure settings on the left and click Generate Plan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════════
+     SECTION: NUTRITION
+     ══════════════════════════════════════════════════════════════════ -->
+<section id="s-nutrition" class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="stag">🔍 Food Database</div>
+      <h2 class="section-title">NUTRITION <span class="neon">EXPLORER</span></h2>
+      <p class="section-sub">Semantically search 146+ foods for detailed macro and micronutrient information.</p>
+    </div>
+
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input id="nutr-q" type="text" placeholder="Search foods… e.g. high protein vegetarian, Egyptian breakfast, low carb snacks"/>
+      <button class="btn btn-primary search-btn" id="btn-search" onclick="searchNutrition()">
+        <span class="spinner"></span><span class="lbl">Search</span>
+      </button>
+    </div>
+
+    <div class="quick-pills" id="quick-pills"></div>
+
+    <div id="foods-grid" class="foods-grid">
+      <div class="empty-state" style="grid-column:1/-1;">
+        <div class="empty-icon">🥗</div>
+        <div class="empty-title">Search the Food Database</div>
+        <div class="empty-desc">Try "high protein", "Egyptian foods", or "low carb snacks"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <p><strong style="color:var(--neon)">FitFuel AI</strong> — FastAPI · FLAN-T5 · ChromaDB · Sentence-Transformers</p>
+    <p style="margin-top:6px;">🩺 Always consult a healthcare professional for medical dietary decisions.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

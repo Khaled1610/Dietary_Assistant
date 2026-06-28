@@ -1,0 +1,19 @@
+{
+  "user_id": "6616ebc7",
+  "name": "khaled elshamy",
+  "country": "EG",
+  "language": "ar",
+  "age": 22,
+  "weight_kg": null,
+  "height_cm": null,
+  "medical_conditions": [],
+  "dietary_preferences": [],
+  "allergies": [],
+  "liked_foods": {},
+  "disliked_foods": {},
+  "meal_history": [],
+  "preference_scores": {},
+  "total_queries": 0,
+  "created_at": "2026-06-25T06:16:02.609079",
+  "updated_at": "2026-06-25T06:16:02.609336"
+}
